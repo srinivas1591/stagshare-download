@@ -102,6 +102,12 @@
         <span class="meta">Android 10 or newer · APK · 51 MB</span>
         <span class="button">Download</span>
       </a>
+      <a class="card" data-os="ios" href="files/Stagshare-1.2.0.ipa" download>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 1.5h8A2.5 2.5 0 0 1 18.5 4v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5zm0 2a.5.5 0 0 0-.5.5v16a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5V4a.5.5 0 0 0-.5-.5h-1.6a1 1 0 0 1-.9.6h-2a1 1 0 0 1-.9-.6H8zm2.5 15h3a.75.75 0 0 1 0 1.5h-3a.75.75 0 0 1 0-1.5z"/></svg>
+        <h2>iPhone</h2>
+        <span class="meta">iOS 15 or newer · IPA (sideload) · 8 MB</span>
+        <span class="button">Download</span>
+      </a>
       <a class="card" data-os="mac" href="files/Stagshare-1.2.0.dmg" download>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.8c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.93 1.16 9.2.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.45-3.7zM14.1 6.03c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>
         <h2>Mac</h2>
@@ -141,6 +147,20 @@
           <li>Open Stagshare and allow notifications, so transfers keep going in the background.</li>
         </ol>
       </details>
+      <details data-os="ios">
+        <summary>iPhone</summary>
+        <ol>
+          <li>Stagshare isn't on the App Store, so install the <code>.ipa</code> from a Mac or PC with
+            <a href="https://altstore.io" style="color: var(--cyan)">AltStore</a> or
+            <a href="https://sideloadly.io" style="color: var(--cyan)">Sideloadly</a>, signing in with your Apple ID.</li>
+          <li>On the iPhone, open <b>Settings → General → VPN &amp; Device Management</b> and trust your Apple ID.
+            On iOS 16 or newer, also turn on <b>Settings → Privacy &amp; Security → Developer Mode</b>.</li>
+          <li>Open Stagshare and allow it to find devices on your local network and to add to Photos.</li>
+          <li>With a free Apple ID the app stops opening after 7 days; refresh it in AltStore (or re-install).</li>
+          <li>Keep Stagshare open while receiving. Photos and videos go to Photos; other files to
+            <b>Files → On My iPhone → Stagshare</b>.</li>
+        </ol>
+      </details>
       <details data-os="mac">
         <summary>Mac</summary>
         <ol>
@@ -175,6 +195,7 @@
     (function () {
       var ua = navigator.userAgent;
       var os = /Android/i.test(ua) ? 'android'
+        : /iPhone|iPad|iPod/i.test(ua) ? 'ios'
         : /Mac OS X|Macintosh/i.test(ua) && !/iPhone|iPad/i.test(ua) ? 'mac'
         : /Windows/i.test(ua) ? 'windows'
         : /Linux/i.test(ua) ? 'linux' : null;
